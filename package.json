@@ -3,7 +3,8 @@
   "module": "index.ts",
   "type": "module",
   "scripts": {
-    "start": "bun index.ts"
+    "dev": "bun --watch index.ts",
+    "start": "concurrently -n ROOT,SERVER \"bun run dev\" \"bun run --cwd packages/server server\""
   },
   "private": true,
   "devDependencies": {
@@ -14,5 +15,8 @@
   },
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
 }
