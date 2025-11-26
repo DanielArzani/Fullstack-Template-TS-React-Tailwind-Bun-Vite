@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun --watch index.ts",
-    "start": "concurrently -n ROOT,SERVER \"bun run dev\" \"bun run --cwd packages/server server\""
+    "start": "concurrently -n ROOT,SERVER,CLIENT \"bun run dev\" \"bun run --cwd packages/server server\" \"bun run --cwd packages/client dev\""
   },
   "private": true,
   "devDependencies": {
