@@ -15,8 +15,8 @@ function App() {
 
   return (
     <>
-        <p>The following message was originally for the server but through a proxy was sent here: </p>
-        <p>{message}</p>
+          <p>The following message was originally for the server but through a proxy was sent here: </p>
+          <p className="text-3xl font-bold underline">{message}</p>
     </>
   )
 }
