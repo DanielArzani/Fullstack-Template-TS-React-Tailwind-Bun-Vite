@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -143,119 +143,118 @@
     @apply bg-background text-foreground;
   }
 
-    /* 1. Box sizing rules */
-    *,
-    *::before,
-    *::after {
-        box-sizing: border-box;
-    }
+  /* 1. Box sizing rules */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-    /* 2. Remove default margin */
-    * {
-        margin: 0;
-    }
+  /* 2. Remove default margin */
+  * {
+    margin: 0;
+  }
 
-    /* 3. Prevent font size inflation */
+  /* 3. Prevent font size inflation */
+  html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  /* 4. Enable keyword animations */
+  @media (prefers-reduced-motion: no-preference) {
     html {
-        -moz-text-size-adjust: none;
-        -webkit-text-size-adjust: none;
-        text-size-adjust: none;
+      interpolate-size: allow-keywords;
     }
+  }
 
-    /* 4. Enable keyword animations */
-    @media (prefers-reduced-motion: no-preference) {
-        html {
-            interpolate-size: allow-keywords;
-        }
-    }
+  /* 5. Core body defaults */
+  body {
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    /* 5. Core body defaults */
-    body {
-        min-height: 100vh;
-        line-height: 1.5;
-        -webkit-font-smoothing: antialiased;
-    }
+  /* 6. Shorter line heights on headings and interactive elements */
+  h1,
+  h2,
+  h3,
+  h4,
+  button,
+  input,
+  label {
+    line-height: 1.1;
+  }
 
-    /* 6. Shorter line heights on headings and interactive elements */
-    h1,
-    h2,
-    h3,
-    h4,
-    button,
-    input,
-    label {
-        line-height: 1.1;
-    }
+  /* 7. Improve media defaults */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
 
-    /* 7. Improve media defaults */
-    img,
-    picture,
-    video,
-    canvas,
-    svg {
-        display: block;
-        max-width: 100%;
-    }
+  /* 8. Inherit fonts for form controls */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
 
-    /* 8. Inherit fonts for form controls */
-    input,
-    button,
-    textarea,
-    select {
-        font: inherit;
-    }
+  /* 9. Make sure textareas without a rows attribute are not tiny */
+  textarea:not([rows]) {
+    min-height: 10em;
+  }
 
-        /* 9. Make sure textareas without a rows attribute are not tiny */
-        textarea:not([rows]) {
-            min-height: 10em;
-        }
+  /* 10. Avoid text overflows */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
 
-    /* 10. Avoid text overflows */
-    p,
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        overflow-wrap: break-word;
-    }
+  /* 11. Improve line wrapping */
+  p {
+    text-wrap: pretty;
+  }
 
-    /* 11. Improve line wrapping */
-    p {
-        text-wrap: pretty;
-    }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        text-wrap: balance;
-    }
+  /* 12. A elements that don't have a class get default styles */
+  a:not([class]) {
+    text-decoration-skip-ink: auto;
+    color: currentColor;
+  }
 
-    /* 12. A elements that don't have a class get default styles */
-    a:not([class]) {
-        text-decoration-skip-ink: auto;
-        color: currentColor;
-    }
+  /* 13. Remove list styles on ul, ol elements with a list role */
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+  }
 
-    /* 13. Remove list styles on ul, ol elements with a list role */
-    ul[role='list'],
-    ol[role='list'] {
-        list-style: none;
-    }
+  /* 14. Anything that has been anchored to should have extra scroll margin */
+  :target {
+    scroll-margin-block: 5ex;
+  }
 
-    /* 14. Anything that has been anchored to should have extra scroll margin */
-    :target {
-        scroll-margin-block: 5ex;
-    }
-
-    /* 15. Create a root stacking context */
-    #root,
-    #__next {
-        isolation: isolate;
-    }
-
+  /* 15. Create a root stacking context */
+  #root,
+  #__next {
+    isolation: isolate;
+  }
 }

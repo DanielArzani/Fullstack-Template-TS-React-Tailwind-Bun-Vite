@@ -4,11 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "bun run index.ts",
-    "start": "concurrently -n ROOT,SERVER,CLIENT \"bun run dev\" \"bun run --cwd packages/server server\" \"bun run --cwd packages/client dev\""
+    "start": "concurrently -n ROOT,SERVER,CLIENT \"bun run dev\" \"bun run --cwd packages/server server\" \"bun run --cwd packages/client dev\"",
+    "format": "prettier --write ."
   },
   "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "prettier": "^3.7.4"
   },
   "peerDependencies": {
     "typescript": "^5"
